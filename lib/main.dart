@@ -1,11 +1,28 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:movies_app/core/di/getit_service_locator.dart';
 import 'package:movies_app/features/auth/presentation/screens/login_screen.dart';
+import 'package:movies_app/features/update_profile/presentation/screens/update_profile_screen.dart';
 
 import 'core/resources/app_theme.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
+  setupDependencies();
+  runApp(
+    EasyLocalization(
+        supportedLocales: const [
+            Locale('en'),
+            Locale('ar'),
+        ],
+        path: 'assets/translations',
+      fallbackLocale: const Locale('en'),
+      startLocale: const Locale('en'),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -22,10 +39,15 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: 'Movies',
           theme: AppTheme.theme,
-          initialRoute: '/login',
-          routes: {
-            '/login': (context) => const LoginScreen(),
-          },
+
+          locale: context.locale,
+           supportedLocales: context.supportedLocales,
+          localizationsDelegates: context.localizationDelegates,
+          //initialRoute: '/login',
+          home: UpdateProfileScreen(),
+          //routes: {
+          //  '/login': (context) => const LoginScreen(),
+          //},
         );
       },
     );

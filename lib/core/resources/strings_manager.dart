@@ -1,4 +1,4 @@
-abstract final class StringsManager {
+ abstract final class StringsManager {
   // Authentication
   static const String login = 'login';
   static const String loginWithGoogle = 'loginWithGoogle';
