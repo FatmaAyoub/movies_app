@@ -21,7 +21,7 @@ abstract class AppTheme {
       ),
       textTheme: TextTheme(
         headlineMedium: TextStyle(
-          fontSize: 36.sp,
+          fontSize: 28.sp,
           fontWeight: FontWeight.w500,
           color: ColorsManager.whiteColor,
         ),
@@ -31,12 +31,12 @@ abstract class AppTheme {
           color: ColorsManager.whiteColor,
         ),
         titleSmall: TextStyle(
-          fontSize: 12.sp,
-          fontWeight: FontWeight.w500,
+          fontSize: 14.sp,
+          fontWeight: FontWeight.w600,
           color: ColorsManager.whiteColor,
         ),
         bodyLarge: TextStyle(
-          fontSize: 20.sp,
+          fontSize: 15.sp,
           fontWeight: FontWeight.w400,
           height: 32 / 20,
           letterSpacing: 0,
