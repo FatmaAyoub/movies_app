@@ -13,6 +13,8 @@
   "alreadyHaveAccountLogin": "Already have an account? Login",
   "verifyEmail": "Verify Email",
   "resetPassword": "Reset Password",
+  "emailCantEmpty" : "Email can't empty",
+  "invalidEmail" : "Invalid email",
 
   "next": "Next",
   "back": "Back",

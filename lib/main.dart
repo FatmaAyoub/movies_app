@@ -7,6 +7,7 @@ import 'package:movies_app/features/update_profile/presentation/screens/update_p
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/resources/app_theme.dart';
+import 'features/auth/presentation/screens/forget_password_screen.dart';
 import 'features/onboarding/presentation/screen/onboarding_screen.dart';
 
 Future<void> main() async {
@@ -50,6 +51,7 @@ class MyApp extends StatelessWidget {
           routes: {
             '/onboarding': (context) => const OnboardingScreen(),
             '/login': (context) => const LoginScreen(),
+            '/forget-password': (context) => const ForgetPasswordScreen(),
           },
         );
       },
