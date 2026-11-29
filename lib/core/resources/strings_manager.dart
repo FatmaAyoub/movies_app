@@ -1,6 +1,11 @@
 abstract final class StringsManager {
   // Authentication
+  static const String dontHaveAccount = 'dontHaveAccount';
+static const String createOne = 'createOne';
+static const String alreadyHaveAccount = 'alreadyHaveAccount';
+static const String or = 'or';
   static const String login = 'login';
+  static const String register = 'register';
   static const String loginWithGoogle = 'loginWithGoogle';
   static const String exploreNow = 'exploreNow';
   static const String email = 'email';
@@ -14,6 +19,11 @@ abstract final class StringsManager {
   static const String alreadyHaveAccountLogin = 'alreadyHaveAccountLogin';
   static const String verifyEmail = 'verifyEmail';
   static const String resetPassword = 'resetPassword';
+  static const String errorRequired = 'errorRequired';
+static const String errorInvalidEmail = 'errorInvalidEmail';
+static const String errorPasswordInvalid = 'errorPasswordInvalid';
+static const String errorPasswordsNotMatch = 'errorPasswordsNotMatch';
+static const String errorInvalidPhone = 'errorInvalidPhone';
 
   // Navigation
   static const String next = 'next';
