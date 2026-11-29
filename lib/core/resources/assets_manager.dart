@@ -1,7 +1,8 @@
 abstract final class AssetsManager {
 static const String iconEyeoff = 'assets/images/eye.svg';
 static const String user = 'assets/images/user.svg';
-static const String logo = 'assets/images/logo.png';
+static const String profileUser = 'assets/images/profile_user.svg';
+static const String logo = 'assets/images/logo.svg';
 static const String eg = 'assets/images/EG.png';
 static const String lr = 'assets/images/LR.png';
 static const String phone = 'assets/images/phone.svg';

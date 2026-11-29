@@ -18,6 +18,9 @@
   
   "register": "تسجيل",
  "alreadyHaveAccount": "لديك حساب بالفعل؟",
+  "emailCantEmpty": "البريد الإلكتروني مينفعش يكون فاضي",
+  "invalidEmail": "البريد الإلكتروني غير صحيح",
+
   "next": "التالي",
   "back": "رجوع",
   "finish": "إنهاء",

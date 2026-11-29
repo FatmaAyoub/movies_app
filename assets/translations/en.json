@@ -15,6 +15,9 @@
   "resetPassword": "Reset Password",
   "register": "Register",
   
+  "emailCantEmpty" : "Email can't empty",
+  "invalidEmail" : "Invalid email",
+
   "next": "Next",
   "back": "Back",
   "finish": "Finish",

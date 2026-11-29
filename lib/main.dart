@@ -1,29 +1,39 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:movies_app/core/di/service_locator.dart';
-import 'package:movies_app/core/resources/app_theme.dart';
-import 'package:movies_app/core/resources/route_generator.dart';
-import 'package:movies_app/core/resources/routes.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'firebase_options.dart';
+import 'package:movies_app/core/di/getit_service_locator.dart';
+import 'package:movies_app/features/auth/presentation/screens/login_screen.dart';
+import 'package:movies_app/features/update_profile/presentation/screens/update_profile_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'core/resources/app_theme.dart';
+import 'features/auth/presentation/screens/forget_password_screen.dart';
+import 'features/onboarding/presentation/screen/onboarding_screen.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
-await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  final prefs = await SharedPreferences.getInstance();
+  final seenOnboarding = prefs.getBool('onboarding_seen') ?? false;
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 setupDI();
+
   runApp(
     EasyLocalization(
-      supportedLocales: const [Locale('en'), Locale('ar')],
+      supportedLocales: const [
+        Locale('en'),
+        Locale('ar'),
+      ],
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
-      child: const MoviesApp(),
+      child: MyApp(seenOnboarding: seenOnboarding),
     ),
   );
 }
 
-class MoviesApp extends StatelessWidget {
-  const MoviesApp({super.key});
+class MyApp extends StatelessWidget {
+  final bool seenOnboarding;
+  const MyApp({super.key, required this.seenOnboarding});
 
   @override
   Widget build(BuildContext context) {
@@ -31,15 +41,23 @@ class MoviesApp extends StatelessWidget {
       designSize: const Size(412, 892),
       minTextAdapt: true,
       splitScreenMode: true,
-      builder: (_, __) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.theme,
-        localizationsDelegates: context.localizationDelegates,
-        supportedLocales: context.supportedLocales,
-        locale: context.locale,
-        onGenerateRoute: RouteGenerator.onGenerate,
-        initialRoute: Routes.login,
-      ),
+      builder: (context, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Movies',
+          theme: AppTheme.theme,
+          localizationsDelegates: context.localizationDelegates,
+          supportedLocales: context.supportedLocales,
+          locale: context.locale,
+          onGenerateRoute: RouteGenerator.onGenerate,
+          initialRoute: seenOnboarding ? '/login' : '/onboarding',
+          routes: {
+            '/onboarding': (context) => const OnboardingScreen(),
+            '/login': (context) => const LoginScreen(),
+            '/forget-password': (context) => const ForgetPasswordScreen(),
+          },
+        );
+      },
     );
   }
 }
