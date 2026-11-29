@@ -2,6 +2,18 @@
 import 'package:easy_localization/easy_localization.dart';
 abstract final class StringsManager {
   // Authentication
+  static const String dontHaveAccount = 'dontHaveAccount';
+static const String createOne = 'createOne';
+static const String alreadyHaveAccount = 'alreadyHaveAccount';
+static const String or = 'or';
+  static const String register = 'register';
+  
+  static const String errorRequired = 'errorRequired';
+static const String errorInvalidEmail = 'errorInvalidEmail';
+static const String errorPasswordInvalid = 'errorPasswordInvalid';
+static const String errorPasswordsNotMatch = 'errorPasswordsNotMatch';
+static const String errorInvalidPhone = 'errorInvalidPhone';
+  
   static  String get login => 'login'.tr();
   static  String get loginWithGoogle => 'loginWithGoogle'.tr();
   static  String get exploreNow => 'exploreNow'.tr();

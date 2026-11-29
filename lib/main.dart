@@ -8,6 +8,7 @@ import 'package:movies_app/features/update_profile/presentation/screens/update_p
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/resources/app_theme.dart';
+import 'features/auth/presentation/screens/forget_password_screen.dart';
 import 'features/onboarding/presentation/screen/onboarding_screen.dart';
 
 Future<void> main() async {
@@ -16,6 +17,8 @@ Future<void> main() async {
   setupDependencies();
   final prefs = await SharedPreferences.getInstance();
   final seenOnboarding = prefs.getBool('onboarding_seen') ?? false;
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+setupDI();
 
   runApp(
     EasyLocalization(
@@ -37,7 +40,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: const Size(393, 852),
+      designSize: const Size(412, 892),
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
@@ -48,10 +51,12 @@ class MyApp extends StatelessWidget {
           localizationsDelegates: context.localizationDelegates,
           supportedLocales: context.supportedLocales,
           locale: context.locale,
+          onGenerateRoute: RouteGenerator.onGenerate,
           initialRoute: seenOnboarding ? '/login' : '/onboarding',
           routes: {
             '/onboarding': (context) => const OnboardingScreen(),
             '/login': (context) => const LoginScreen(),
+            '/forget-password': (context) => const ForgetPasswordScreen(),
           },
         );
       },
