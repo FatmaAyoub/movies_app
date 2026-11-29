@@ -15,6 +15,8 @@ Future<void> main() async {
   await EasyLocalization.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
   final seenOnboarding = prefs.getBool('onboarding_seen') ?? false;
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+setupDI();
 
   runApp(
     EasyLocalization(
@@ -36,7 +38,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: const Size(393, 852),
+      designSize: const Size(412, 892),
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
@@ -47,6 +49,7 @@ class MyApp extends StatelessWidget {
           localizationsDelegates: context.localizationDelegates,
           supportedLocales: context.supportedLocales,
           locale: context.locale,
+          onGenerateRoute: RouteGenerator.onGenerate,
           initialRoute: seenOnboarding ? '/login' : '/onboarding',
           routes: {
             '/onboarding': (context) => const OnboardingScreen(),

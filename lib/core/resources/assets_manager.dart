@@ -8,7 +8,7 @@ static const String lr = 'assets/images/LR.png';
 static const String phone = 'assets/images/phone.svg';
 static const String email = 'assets/images/email.svg';
 static const String lock = 'assets/images/lock.svg';
-
+static const String google = 'assets/images/google.svg';
 static const String user_1 = 'assets/images/user_1.png';
 static const String user_2 = 'assets/images/user_2.png';
 static const String user_3 = 'assets/images/user_3.png';
