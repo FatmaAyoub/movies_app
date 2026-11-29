@@ -4,29 +4,33 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movies_app/core/di/getit_service_locator.dart';
 import 'package:movies_app/features/auth/presentation/screens/login_screen.dart';
 import 'package:movies_app/features/update_profile/presentation/screens/update_profile_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/resources/app_theme.dart';
+import 'features/onboarding/presentation/screen/onboarding_screen.dart';
 
-void main() async{
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
-  setupDependencies();
+  final prefs = await SharedPreferences.getInstance();
+  final seenOnboarding = prefs.getBool('onboarding_seen') ?? false;
+
   runApp(
     EasyLocalization(
-        supportedLocales: const [
-            Locale('en'),
-            Locale('ar'),
-        ],
-        path: 'assets/translations',
+      supportedLocales: const [
+        Locale('en'),
+        Locale('ar'),
+      ],
+      path: 'assets/translations',
       fallbackLocale: const Locale('en'),
-      startLocale: const Locale('en'),
-      child: const MyApp(),
+      child: MyApp(seenOnboarding: seenOnboarding),
     ),
   );
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool seenOnboarding;
+  const MyApp({super.key, required this.seenOnboarding});
 
   @override
   Widget build(BuildContext context) {
@@ -39,15 +43,14 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: 'Movies',
           theme: AppTheme.theme,
-
-          locale: context.locale,
-           supportedLocales: context.supportedLocales,
           localizationsDelegates: context.localizationDelegates,
-          //initialRoute: '/login',
-          home: UpdateProfileScreen(avatarId: 4,name: 'yara',phone: '01558842424',),
-          //routes: {
-          //  '/login': (context) => const LoginScreen(),
-          //},
+          supportedLocales: context.supportedLocales,
+          locale: context.locale,
+          initialRoute: seenOnboarding ? '/login' : '/onboarding',
+          routes: {
+            '/onboarding': (context) => const OnboardingScreen(),
+            '/login': (context) => const LoginScreen(),
+          },
         );
       },
     );
