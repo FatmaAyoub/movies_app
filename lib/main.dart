@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:movies_app/core/di/getit_service_locator.dart';
 import 'package:movies_app/features/auth/presentation/screens/login_screen.dart';
+import 'package:movies_app/features/update_profile/presentation/screens/update_profile_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/resources/app_theme.dart';

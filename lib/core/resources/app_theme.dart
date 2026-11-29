@@ -42,6 +42,12 @@ abstract class AppTheme {
           letterSpacing: 0,
           color: Colors.white.withValues(alpha: 0.6),
         ),
+        labelMedium: TextStyle(
+          fontFamily: 'Inter',
+          fontSize: 20.sp,
+          fontWeight: FontWeight.w400,
+          color: ColorsManager.secondaryColor,
+        )
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: Colors.transparent,
