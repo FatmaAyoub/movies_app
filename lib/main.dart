@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movies_app/features/auth/presentation/screens/login_screen.dart';
 
 import 'core/resources/app_theme.dart';
+import 'features/auth/presentation/screens/forget_password_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -22,9 +23,10 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: 'Movies',
           theme: AppTheme.theme,
-          initialRoute: '/login',
+          initialRoute: '/forget-password',
           routes: {
             '/login': (context) => const LoginScreen(),
+            '/forget-password': (context) => const ForgetPasswordScreen(),
           },
         );
       },

@@ -14,6 +14,8 @@ abstract final class StringsManager {
   static const String alreadyHaveAccountLogin = 'alreadyHaveAccountLogin';
   static const String verifyEmail = 'verifyEmail';
   static const String resetPassword = 'resetPassword';
+  static String  passwordCantEmpty ="passwordCantEmpty";
+  static  String  invalidEmail = "invalidEmail" ;
 
   // Navigation
   static const String next = 'next';
