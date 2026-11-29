@@ -9,8 +9,9 @@ class UpdateProfileCubit extends Cubit<UpdateProfileStates>{
   UpdateProfileCubit({
     required String name,
     required String phone,
-    required this.updateProfileUseCase
-}) : super(UpdateProfileStates(name: name , phone: phone));
+    required this.updateProfileUseCase,
+    required int avatarId,
+}) : super(UpdateProfileStates(name: name , phone: phone,selectedAvatarId: avatarId));
 
   void selectAvatar(int avatarId){
     emit(state.copywith(selectedAvatarId: avatarId));
@@ -22,10 +23,6 @@ class UpdateProfileCubit extends Cubit<UpdateProfileStates>{
 
   void updatePhone(String phone){
     emit(state.copywith(phone: phone));
-  }
-
-  void updateLoading(bool isLoading){
-    emit(state.copywith(isLoading: isLoading));
   }
 
 
@@ -48,7 +45,8 @@ class UpdateProfileCubit extends Cubit<UpdateProfileStates>{
         return;
       }
       emit(state.copywith(
-        status: UpdateProfileStatus.loading
+        status: UpdateProfileStatus.loading,
+        clearErrorMessage: true,
       ));
       final profile = ProfileEntity(
           name: state.name.trim(),
@@ -60,7 +58,6 @@ class UpdateProfileCubit extends Cubit<UpdateProfileStates>{
       emit(state.copywith(
         status: UpdateProfileStatus.success,
       ));
-      print('Profile updated successfully!');
     }catch(e){
       emit(state.copywith(
         status: UpdateProfileStatus.failure,
@@ -74,6 +71,7 @@ class UpdateProfileCubit extends Cubit<UpdateProfileStates>{
   void resetStatus() {
     emit(state.copywith(
       status: UpdateProfileStatus.initial,
+      clearErrorMessage: true,
     ));
   }
 }

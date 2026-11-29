@@ -1,21 +1,21 @@
+import 'package:equatable/equatable.dart';
+
 enum UpdateProfileStatus{initial , loading , success , failure}
 
 
 
 
-class UpdateProfileStates {
+class UpdateProfileStates extends Equatable {
   final UpdateProfileStatus status;
   final int selectedAvatarId;
   final String name;
   final String phone;
-  final bool isLoading;
   final String? errorMessage;
 
   const UpdateProfileStates({
     this.selectedAvatarId=1 ,
     this.name='',
     this.phone='',
-    this.isLoading=false,
     this.errorMessage,
     this.status = UpdateProfileStatus.initial
 });
@@ -23,17 +23,25 @@ class UpdateProfileStates {
     int? selectedAvatarId,
     String? name,
     String? phone,
-    bool? isLoading,
     String? errorMessage,
     UpdateProfileStatus? status,
+    bool clearErrorMessage = false,
 }){
     return UpdateProfileStates(
       selectedAvatarId: selectedAvatarId ?? this.selectedAvatarId,
       name: name?? this.name ,
       phone: phone ?? this.phone ,
-      isLoading: isLoading ?? this.isLoading ,
       status: status ?? this.status,
-      errorMessage: errorMessage ?? this.errorMessage ,
+      errorMessage: clearErrorMessage ? null: errorMessage ?? this.errorMessage ,
     );
   }
+  // props (properties) for equatable comparing
+  @override
+  List<Object?> get props => [
+    status,
+    selectedAvatarId,
+    name,
+    phone,
+    errorMessage,
+  ];
 }

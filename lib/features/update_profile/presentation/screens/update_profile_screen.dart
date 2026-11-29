@@ -6,8 +6,10 @@ import 'package:flutter_svg/svg.dart';
 import 'package:movies_app/core/di/getit_service_locator.dart';
 import 'package:movies_app/core/resources/colors_manager.dart';
 import 'package:movies_app/core/resources/strings_manager.dart';
+import 'package:movies_app/features/update_profile/domain/entities/profile_entity.dart';
 import 'package:movies_app/features/update_profile/presentation/cubit/update_profile_cubit.dart';
 import 'package:movies_app/features/update_profile/presentation/cubit/update_profile_states.dart';
+import 'package:movies_app/features/update_profile/presentation/widgets/delete_account_dialog.dart';
 import 'package:movies_app/features/update_profile/presentation/widgets/profile_avatar.dart';
 import 'package:movies_app/features/update_profile/presentation/widgets/profile_text_field.dart';
 import 'package:movies_app/features/update_profile/presentation/widgets/update_profile_button.dart';
@@ -16,17 +18,29 @@ import 'package:show_toast/show_toast.dart';
 import '../../../../core/resources/assets_manager.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
-  const UpdateProfileScreen({super.key});
+  final String name;
+  final String phone;
+  final int avatarId;
+  const UpdateProfileScreen({
+    super.key,
+    required this.name,
+    required this.phone,
+    required this.avatarId,});
 
   @override
   State<UpdateProfileScreen> createState() => _UpdateProfileScreenState();
 }
 
 class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
-  final nameController =
-  TextEditingController(text: 'Mafaz Mohammed');
-  final phoneController =
-  TextEditingController(text: '010101010');
+  late TextEditingController nameController;
+  late TextEditingController phoneController;
+
+  @override
+  void initState() {
+    super.initState();
+    nameController = TextEditingController(text: widget.name);
+    phoneController = TextEditingController(text: widget.phone);
+  }
 
   @override
   void dispose() {
@@ -39,8 +53,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context)=> getIt<UpdateProfileCubit>(
-        param1: nameController.text,
-        param2: phoneController.text
+        param1: ProfileEntity(
+          name: widget.name,
+          phone: widget.phone,
+          avatarId: widget.avatarId
+        ),
       ),
       child: Builder(
         builder: (context) {
@@ -51,7 +68,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                   message: 'Profile updated successfully',
                   type: ToastType.success,
                   alignment: .center,
-                  backgroundColor: ColorsManager.secondaryColor
+                  backgroundColor: Colors.white
                 );
                 context.read<UpdateProfileCubit>().resetStatus();
               }else if(state.status == UpdateProfileStatus.failure){
@@ -59,14 +76,13 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                   message: state.errorMessage ?? 'Something went wrong',
                   type: ToastType.warning,
                   alignment: .center,
-                    backgroundColor: ColorsManager.secondaryColor
+                    backgroundColor:  Colors.white
                 );
                 context.read<UpdateProfileCubit>().resetStatus();
               }
             },
             child: SafeArea(
               child: Scaffold(
-                resizeToAvoidBottomInset: true,
                 appBar: AppBar(
                   elevation: 0,
                   scrolledUnderElevation: 0,
@@ -75,7 +91,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                 ),
                 body: SingleChildScrollView(
                   child: Padding(
-                    padding: EdgeInsetsGeometry.all(16.w),
+                    padding: REdgeInsets.all(16.w),
                     child: Column(
                       crossAxisAlignment: .start,
                       children: [
@@ -83,17 +99,36 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                         SizedBox(height: 37.h,),
 
                         ProfileTextField(
-                          nameController: nameController,
-                          phoneController: phoneController,
-                          onNameChanged:  context.read<UpdateProfileCubit>().updateName,
-                          onPhoneChanged: context.read<UpdateProfileCubit>().updatePhone,
+                          keyboardType: TextInputType.name,
+                          inputAction: TextInputAction.next,
+                          hintText: StringsManager.name.tr(),
+                          iconPath: AssetsManager.profileUser,
+                          controller: nameController,
+                          onChanged:  context.read<UpdateProfileCubit>().updateName,
+                        ),
+                        SizedBox(height:  19.28.h,),
+                        ProfileTextField(
+                          keyboardType:  TextInputType.phone,
+                          inputAction: TextInputAction.done,
+                          hintText: StringsManager.phoneNumber.tr(),
+                          iconPath: AssetsManager.phone,
+                          controller: phoneController,
+                          onChanged: context.read<UpdateProfileCubit>().updatePhone,
                         ),
 
                         SizedBox(height: 30.28.h,),
-                        Text(StringsManager.resetPassword.tr(),style: Theme.of(context).textTheme.titleMedium!.copyWith(fontWeight: .w400),),
+
+                        InkWell(
+                            onTap: (){},
+                            child: Text(StringsManager.resetPassword.tr(),style: Theme.of(context).textTheme.titleMedium!.copyWith(fontWeight: .w400),)),
                         SizedBox(height: 200.h),
                         UpdateProfileButton(
-                          onTap: () {},
+                          onTap: () {
+                            showDialog(
+                                context: context,
+                                builder: (context) => const DeleteAccountDialog(),
+                            );
+                          },
                           title: StringsManager.deleteAccount.tr(),
                           buttonColor: Theme.of(context).colorScheme.error,
                           titleStyle: Theme.of(context).textTheme.titleMedium!.copyWith(

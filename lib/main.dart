@@ -44,7 +44,7 @@ class MyApp extends StatelessWidget {
            supportedLocales: context.supportedLocales,
           localizationsDelegates: context.localizationDelegates,
           //initialRoute: '/login',
-          home: UpdateProfileScreen(),
+          home: UpdateProfileScreen(avatarId: 4,name: 'yara',phone: '01558842424',),
           //routes: {
           //  '/login': (context) => const LoginScreen(),
           //},
