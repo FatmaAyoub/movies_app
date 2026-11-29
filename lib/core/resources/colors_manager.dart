@@ -1,6 +1,7 @@
 import 'dart:ui';
 abstract final class ColorsManager{
 static const Color primaryColor = Color(0xffFFBB3B);
+static final Color avatarSelected = primaryColor.withValues(alpha: 0.56);
 static const Color secondaryColor = Color(0xff121312);
 static const Color greyColor = Color(0xff282A28);
 static const Color whiteColor = Color(0xffFFFFFF);
