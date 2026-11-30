@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movies_app/core/di/getit_service_locator.dart';
 import 'package:movies_app/features/auth/presentation/screens/login_screen.dart';
+import 'package:movies_app/features/movie_details/presentation/screen/movie_details.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'core/resources/app_theme.dart';
+import 'features/main_navigation/presentation/screen/home_screen.dart';
 import 'package:movies_app/features/main_navigation/tabs/browse_tab/presentation/screen/browse_screen.dart';
 import 'package:movies_app/features/update_profile/presentation/screens/update_profile_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,6 +21,7 @@ import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  setupDependencies();
   await EasyLocalization.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
   final seenOnboarding = prefs.getBool('onboarding_seen') ?? false;
@@ -60,6 +65,8 @@ class MyApp extends StatelessWidget {
             '/onboarding': (context) => const OnboardingScreen(),
             '/login': (context) => const LoginScreen(),
             '/forget-password': (context) => const ForgetPasswordScreen(),
+             '/home': (context) => const HomeScreen(),
+            '/movieDetails': (context) => const MovieDetails(),
           },
         );
       },

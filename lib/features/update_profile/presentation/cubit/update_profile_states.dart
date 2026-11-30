@@ -2,9 +2,6 @@ import 'package:equatable/equatable.dart';
 
 enum UpdateProfileStatus{initial , loading , success , failure}
 
-
-
-
 class UpdateProfileStates extends Equatable {
   final UpdateProfileStatus status;
   final int selectedAvatarId;
