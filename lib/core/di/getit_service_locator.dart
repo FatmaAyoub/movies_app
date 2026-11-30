@@ -5,7 +5,7 @@ import 'package:movies_app/features/update_profile/domain/entities/profile_entit
 import 'package:movies_app/features/update_profile/domain/repository/update_profile_repository.dart';
 import 'package:movies_app/features/update_profile/domain/use_cases/update_profile_use_case.dart';
 import 'package:movies_app/features/update_profile/presentation/cubit/update_profile_cubit.dart';
-import 'package:injectable/injectable.dart';
+import 'auth_di.dart';
 import 'getit_service_locator.config.dart';
 
 final getIt = GetIt.instance;
@@ -30,4 +30,6 @@ void setupDependencies(){
         updateProfileUseCase: getIt<UpdateProfileUseCase>(),
     ),
   );
+
+  registerAuthDependencies(getIt);
 }

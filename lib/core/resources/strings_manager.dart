@@ -1,23 +1,26 @@
 
 import 'package:easy_localization/easy_localization.dart';
 abstract final class StringsManager {
+
   // Authentication
-  static const String dontHaveAccount = 'dontHaveAccount';
-static const String createOne = 'createOne';
-static const String alreadyHaveAccount = 'alreadyHaveAccount';
-static const String or = 'or';
-  static const String register = 'register';
-  
-  static const String errorRequired = 'errorRequired';
-static const String errorInvalidEmail = 'errorInvalidEmail';
-static const String errorPasswordInvalid = 'errorPasswordInvalid';
-static const String errorPasswordsNotMatch = 'errorPasswordsNotMatch';
-static const String errorInvalidPhone = 'errorInvalidPhone';
+  static  String get dontHaveAccount => 'dontHaveAccount'.tr();
+  static  String get createOne => 'createOne'.tr();
+  static  String get alreadyHaveAccount => 'alreadyHaveAccount'.tr();
+  static  String get or => 'or'.tr();
+  static  String get register => 'register';
+  static  String get  passwordCantEmpty => 'passwordCantEmpty'.tr();
+  static  String get invalidEmail => 'invalidEmail'.tr();
+
+  static  String get errorRequired => 'errorRequired'.tr();
+  static  String get errorInvalidEmail => 'errorInvalidEmail'.tr();
+  static  String get errorPasswordInvalid => 'errorPasswordInvalid'.tr();
+  static  String get errorPasswordsNotMatch => 'errorPasswordsNotMatch'.tr();
+  static  String get errorInvalidPhone => 'errorInvalidPhone'.tr();
   
   static  String get login => 'login'.tr();
   static  String get loginWithGoogle => 'loginWithGoogle'.tr();
   static  String get exploreNow => 'exploreNow'.tr();
-  static  String  get email =>'email'.tr();
+  static  String get email =>'email'.tr();
   static  String get password => 'password'.tr();
   static  String get confirmPassword => 'confirmPassword'.tr();
   static  String get forgotPassword => 'forgotPassword'.tr();
