@@ -1,0 +1,51 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:movies_app/core/resources/assets_manager.dart';
+
+class MovieGridItem extends StatelessWidget {
+  final String movieUrl;
+  final double rating;
+  const MovieGridItem({super.key,required this.movieUrl , required this.rating});
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16.r),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.network(
+              movieUrl ,
+              fit: .cover,
+            ),
+          ),
+          Positioned(
+              top :13.h,
+              left: 8.w,
+              child: Container(
+                padding: REdgeInsets.symmetric(
+                  horizontal: 8.w,
+                  vertical: 4.h,
+                ),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surface,
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Row(
+                  mainAxisSize: .min,
+                  children: [
+
+                    Text(rating.toString(),style: Theme.of(context).textTheme.titleSmall!.copyWith(
+                      fontSize: 16.sp,
+                      fontWeight: .w400,
+                    ),),
+                    SizedBox(width: 5.w),
+                     Image.asset(AssetsManager.star,height: 15.h, width: 15.w,),
+                  ],
+                ),
+              ),
+          ),
+        ],),
+    );
+  }
+}

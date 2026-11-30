@@ -70,6 +70,7 @@ abstract class AppTheme {
           tertiary: ColorsManager.greyColor,
           onPrimaryContainer: ColorsManager.whiteColor,
           error: ColorsManager.redColor,
+          surface: ColorsManager.surface
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
