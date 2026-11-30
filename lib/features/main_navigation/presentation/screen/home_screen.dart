@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:movies_app/features/main_navigation/tabs/browse_tab/presentation/screen/browse_screen.dart';
+import 'package:movies_app/features/main_navigation/tabs/profile_tab/presentation/screens/profile_screen.dart';
 import '../../../../core/resources/assets_manager.dart';
 import '../../../../core/resources/colors_manager.dart';
-import '../tabs/browse_tab/browse_tab.dart';
-import '../tabs/home_tab/home_tab.dart';
-import '../tabs/profile_tab/profile_tab.dart';
-import '../tabs/search_tab/search_tab.dart';
+import '../../tabs/home_tab/home_tab.dart';
+import '../../tabs/search_tab/search_tab.dart';
 
 
 class HomeScreen extends StatefulWidget {
@@ -30,8 +30,8 @@ class _HomeScreenState extends State<HomeScreen> {
         }),
       ),
       const SearchTab(),
-      const BrowseTab(),
-      const ProfileTab(),
+      const BrowseScreen(),
+      const ProfileScreen(),
     ];
     return Scaffold(
       extendBody: true,

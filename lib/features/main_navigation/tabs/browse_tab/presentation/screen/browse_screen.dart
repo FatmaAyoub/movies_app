@@ -3,11 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movies_app/core/di/getit_service_locator.dart';
 import 'package:movies_app/core/resources/colors_manager.dart';
-import 'package:movies_app/features/main_navigation/tabs/browse_tab/presentation/cubit/browse_cubit.dart';
-import 'package:movies_app/features/main_navigation/tabs/browse_tab/presentation/cubit/browse_state.dart';
-import 'package:movies_app/features/main_navigation/tabs/browse_tab/presentation/widgets/genre_tab_bar.dart';
-import 'package:movies_app/features/main_navigation/tabs/browse_tab/presentation/widgets/movie_grid_view.dart';
 import '../../domain/entities/genre_entity.dart';
+import '../cubit/browse_cubit.dart';
+import '../cubit/browse_state.dart';
+import '../widgets/genre_tab_bar.dart';
+import '../widgets/movie_grid_view.dart';
 
 class BrowseScreen extends StatelessWidget {
   const BrowseScreen({super.key});

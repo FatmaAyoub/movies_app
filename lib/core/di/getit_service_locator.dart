@@ -38,9 +38,6 @@ void setupDependencies(){
         updateProfileUseCase: getIt<UpdateProfileUseCase>(),
     ),
   );
-  getIt.registerLazySingleton<Dio>(
-        ()=> Dio(BaseOptions(baseUrl: ApiConstants.baseUrl)),
-  );
 
   getIt.registerLazySingleton<HomeTabDataSources>(
         ()=> HomeTabDataSources(getIt<Dio>()),

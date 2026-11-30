@@ -6,11 +6,9 @@ import 'package:movies_app/core/constants/genres_constants.dart';
 import 'package:movies_app/core/di/getit_service_locator.dart';
 import 'package:movies_app/core/resources/assets_manager.dart';
 import 'package:movies_app/core/resources/strings_manager.dart';
-import 'package:movies_app/features/main_navigation/presentation/tabs/home_tab/widget/movie_card.dart';
-
-import '../../view_model/home_tab_view_model/home_tab_cubit.dart';
-import '../../view_model/home_tab_view_model/home_tab_states.dart';
-
+import 'package:movies_app/features/main_navigation/tabs/home_tab/widget/movie_card.dart';
+import '../../presentation/view_model/home_tab_view_model/home_tab_cubit.dart';
+import '../../presentation/view_model/home_tab_view_model/home_tab_states.dart';
 class HomeTab extends StatefulWidget {
   final ValueChanged<String> onSeeMore;
 
@@ -125,7 +123,7 @@ class _HomeTabState extends State<HomeTab> {
             padding: EdgeInsets.only(bottom: 100.h),
             child: Column(
               children: [
-                Image.asset(AssetsManager.availableNow, height: 80.h),
+                Image.asset(AssetsManager.avalibleNow, height: 80.h),
                 SizedBox(height: 12.h),
                 SizedBox(
                   height: 300.h,
