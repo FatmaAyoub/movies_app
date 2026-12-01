@@ -40,7 +40,11 @@ class MovieGridItem extends StatelessWidget {
                       fontWeight: .w400,
                     ),),
                     SizedBox(width: 5.w),
-                     Image.asset(AssetsManager.star,height: 15.h, width: 15.w,),
+                    Icon(
+                      Icons.star_rounded,
+                      size: 14.r,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
                   ],
                 ),
               ),

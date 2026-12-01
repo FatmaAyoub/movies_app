@@ -58,8 +58,7 @@ class MyApp extends StatelessWidget {
           supportedLocales: context.supportedLocales,
           locale: context.locale,
           onGenerateRoute: RouteGenerator.onGenerate,
-          initialRoute: seenOnboarding ? '/login' : '/onboarding',
-          // initialRoute: '/home',
+          initialRoute: initialRoute,
           routes: {
             '/onboarding': (context) => const OnboardingScreen(),
             '/forget-password': (context) => const ForgetPasswordScreen(),

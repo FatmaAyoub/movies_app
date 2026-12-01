@@ -92,9 +92,21 @@ Future<UserModel> signInWithGoogle() async {
   return user;
 }
 
-}
   @override
-  Future<UserModel> getCurrentUser() async{
+  Future<void> deleteAccount() async{
+    final user = _auth.currentUser;
+
+    if(user == null){
+      throw Exception('No user logged in');
+    }
+
+
+    //authentication acc
+    await user.delete();
+  }
+
+  @override
+  Future<UserModel> getCurrentUser()async {
     final user = _auth.currentUser;
 
     if(user == null){
@@ -108,24 +120,12 @@ Future<UserModel> signInWithGoogle() async {
     return UserModel.fromJson(doc.data()!);
   }
 
-
-
-
   @override
-  Future<void> deleteAccount() async
-  {
-    final user = _auth.currentUser;
-
-    if(user == null){
-      throw Exception('No user logged in');
-    }
-
-
-    //authentication acc
-    await user.delete();
+  Future<void> logout() async{
+    await _auth.signOut();
   }
 
-  @override
-  Future<void> logout() async {
-    await _auth.signOut();
-  }}
+}
+
+
+

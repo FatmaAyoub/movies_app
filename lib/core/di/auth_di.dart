@@ -42,15 +42,8 @@ void registerAuthDependencies(GetIt getIt) {
     ..registerLazySingleton<ResetPasswordUseCase>(
           () => ResetPasswordUseCase(getIt()),
     )
-     ..registerLazySingleton(() => SignInWithGoogleUseCase(getIt()))
-    ..registerFactory<AuthCubit>(
-          () => AuthCubit(
-        loginUseCase: getIt(),
-        registerUseCase: getIt(),
-        resetPasswordUseCase: getIt(),
-        signInWithGoogleUseCase: getIt(),
-    // lazy singleton because  no need to store changing info between diff calls
-    // it only request the current  user from repo
+  // lazy singleton because  no need to store changing info between diff calls
+  // it only request the current  user from repo
     ..registerLazySingleton<GetCurrentUserUseCase>(
           () => GetCurrentUserUseCase(getIt()),
     )
@@ -60,6 +53,7 @@ void registerAuthDependencies(GetIt getIt) {
     ..registerLazySingleton<LogoutUseCase>(
           () => LogoutUseCase(getIt()),
     )
+     ..registerLazySingleton(() => SignInWithGoogleUseCase(getIt()))
 
     ..registerFactory<AuthCubit>(
           () => AuthCubit(
@@ -68,6 +62,7 @@ void registerAuthDependencies(GetIt getIt) {
             resetPasswordUseCase: getIt(),
             deleteAccUseCase: getIt(),
             logoutUseCase: getIt(),
+            signInWithGoogleUseCase: getIt(),
       ),
     );
   
