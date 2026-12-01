@@ -1,9 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:movies_app/core/di/getit_service_locator.dart';
 import 'package:movies_app/core/resources/strings_manager.dart';
+import 'package:movies_app/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:movies_app/features/auth/presentation/cubit/auth_state.dart';
+import 'package:movies_app/features/main_navigation/tabs/profile_tab/presentation/cubit/profile_cubit.dart';
+import 'package:movies_app/features/main_navigation/tabs/profile_tab/presentation/cubit/profile_states.dart';
+import 'package:movies_app/core/resources/avatar_assets_manager.dart';
+import 'package:movies_app/features/update_profile/presentation/screens/update_profile_screen.dart';
+import 'package:show_toast/show_toast.dart';
 import '../../../../../../../core/resources/assets_manager.dart';
-import '../widgets/edit_profile_button.dart';
+import '../../../../../../core/resources/routes.dart';
+import '../widgets/profile_button.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -16,139 +26,234 @@ class _ProfileScreenState extends State<ProfileScreen> {
   int selectedTab = 0;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-       body: SafeArea(
-           child: Padding(
-             padding: const EdgeInsets.all(16),
-             child: Column(
-               crossAxisAlignment: .start,
-               children: [
-                 Row(
-                   spacing: 40.w,
-                   children: [
-                     CircleAvatar(
-                       radius: 50.r,
-                       backgroundImage: AssetImage('assets/images/user_5.png'),
-                     ),
+    return BlocProvider<AuthCubit>(
+      create: (context) => getIt<AuthCubit>(),
+      child: BlocProvider(
+        create: (_) =>getIt<ProfileCubit>()..getProfileData(),
+        child: Scaffold(
+           body: BlocBuilder<ProfileCubit , ProfileStates>(
+               builder: (context, state) {
+                 if(state.status == ProfileStatus.loading || state.status == ProfileStatus.initial){
+                   return const Center(
+                     child: CircularProgressIndicator(),
+                   );
+                 }
+                 if(state.status == ProfileStatus.failure){
+                   return Center(
+                     child: Text(state.errorMessage ?? 'Something went wrong'),
+                   );
+                 }
+                 final user = state.user!;
 
-                     Row(
-                       spacing: 38.w,
-                       children: [
-                         Column(
-                           children: [
-                             Text('10',style: Theme.of(context).textTheme.titleMedium,),
-                             SizedBox(height: 10.h,),
-                             Text('WATCH LIST',style: Theme.of(context).textTheme.titleMedium,),
-                           ],
+                 return  BlocListener<AuthCubit , AuthState>(
+                   listener: (context, state) {
+                     if(state is AuthLoggedOut){
+                       Navigator.pushNamedAndRemoveUntil(
+                         context,
+                         Routes.login,
+                             (route) => false,
+                       );
+                     }else if(state is AuthFailure){
+                       context.showToastMessage(
+                         message: state.messageKey,
+                         type: ToastType.warning,
+                         alignment: .center,
+                         backgroundColor: Colors.white,
+                       );
+                     }
+                   },
+                   child: Column(
+                     children: [
+                       Container(
+                         width: .infinity,
+                         color: Theme.of(context).colorScheme.tertiary,
+                         child: Padding(
+                             padding:  REdgeInsets.all(16.sp),
+                             child: Column(
+                                 crossAxisAlignment: .start,
+                                 children: [
+                                   SizedBox(height: 52.h,),
+                                   Row(
+                                     spacing: 40.w,
+                                     children: [
+                                       CircleAvatar(
+                                         radius: 50.r,
+                                         backgroundImage: AssetImage(AvatarAssetsManager.avatars[user.avatarIndex]?? AvatarAssetsManager.avatars[1]!),
+                                       ),
+
+                                       Row(
+                                         spacing: 38.w,
+                                         children: [
+                                           Column(
+                                             children: [
+                                               Text('10',style: Theme.of(context).textTheme.titleMedium,),
+                                               SizedBox(height: 10.h,),
+                                               Text('WATCH LIST',style: Theme.of(context).textTheme.titleMedium,),
+                                             ],
+                                           ),
+                                           Column(
+                                             children: [
+                                               Text('20',style: Theme.of(context).textTheme.titleMedium,),
+                                               SizedBox(height: 10.h,),
+                                               Text('History',style: Theme.of(context).textTheme.titleMedium,),
+                                             ],
+                                           )
+                                         ],
+                                       ),
+                                     ],
+                                   ),
+                                   SizedBox(height: 30.h,),
+                                   Text(user.name,style: Theme.of(context).textTheme.titleMedium,),
+                                   SizedBox(height: 20.h,),
+                                   Row(
+                                     spacing: 10.w,
+                                     children: [
+                                       ProfileButton(
+                                         isLoading: false,
+                                         isExist: false,
+                                         height: 56.h,
+                                         width: 220.w,
+                                         onTap: ()async{
+                                           final updated = await Navigator.push<bool>(
+                                               context,
+                                               MaterialPageRoute(
+                                                   builder: (context) => UpdateProfileScreen(
+                                                       name: user.name,
+                                                       phone: user.phone,
+                                                       avatarId: user.avatarIndex
+                                                   ),
+                                               ),
+                                           );
+                                           // first check if mounted(lesa el widget connected)
+                                           if(updated == true && context.mounted){
+                                             await context.read<ProfileCubit>().getProfileData();
+                                             // after fireBase request finish check mounted again .
+                                             if(!context.mounted)return;
+                                             // mounting succesefuly not removed => show toast message
+                                             context.showToastMessage(
+                                               message: 'Profile updated successfully',
+                                               type: ToastType.success,
+                                               alignment: .center,
+                                               backgroundColor: Colors.white,
+                                             );
+                                           }
+                                         },
+                                         title: StringsManager.editProfile,
+                                         buttonColor: Theme.of(context).colorScheme.primary,
+                                         titleStyle: Theme.of(context).textTheme.labelMedium!,
+                                       ),
+                                       BlocBuilder<AuthCubit , AuthState>(
+                                         builder: (context, state) {
+                                           final isLoading = state is AuthLoading;
+
+                                           return ProfileButton(
+                                             isLoading: isLoading,
+                                             isExist: true,
+                                             width: 135.w,
+                                             height: 56.h,
+                                             onTap: isLoading ?  null : (){
+                                           context.read<AuthCubit>().logout();
+                                           },
+                                             title: StringsManager.exit,
+                                             buttonColor: Theme.of(context).colorScheme.error,
+                                             titleStyle: Theme.of(context).textTheme.titleMedium!.copyWith(
+                                               fontWeight: .w400,
+                                               fontFamily: 'Inter',
+                                             ),
+                                           );
+                                         },
+                                       ),
+                                     ],
+                                   ),
+                                   SizedBox(height: 30.h,),
+                                   Row(
+                                     crossAxisAlignment: .center,
+                                     mainAxisAlignment: .spaceEvenly,
+                                     children: [
+                                       Expanded(
+                                         child: GestureDetector(
+                                           onTap: (){
+                                             setState(() {
+                                               selectedTab = 0;
+                                             });
+                                           },
+                                           child: Column(
+                                             children: [
+                                               Image.asset(AssetsManager.list,height: 50.h, width: 50.w),
+                                               Text(StringsManager.wishList,style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                                                 fontWeight: .w400,
+                                                 fontFamily: 'Inter',
+                                               ),),
+                                               SizedBox(height: 10.h),
+                                               AnimatedContainer(
+                                                 duration: const Duration(milliseconds: 200),
+                                                 height: 3.h,
+                                                 width: double.infinity,
+                                                 color: selectedTab == 0
+                                                     ? Theme.of(context).colorScheme.primary
+                                                     : Colors.transparent,
+                                               ),
+                                             ],
+                                           ),
+                                         ),
+                                       ),
+
+
+                                       Expanded(
+                                         child: GestureDetector(
+                                           onTap: (){
+                                             setState(() {
+                                               selectedTab = 1;
+                                             });
+                                           },
+                                           child: Column(
+                                             children: [
+                                               SvgPicture.asset(AssetsManager.folder,height: 50.h, width: 50.w),
+                                               Text(StringsManager.history,style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                                                 fontWeight: .w400,
+                                                 fontFamily: 'Inter',
+                                               ),
+                                               ),
+                                               SizedBox(height: 10.h),
+                                               AnimatedContainer(
+                                                 duration: const Duration(milliseconds: 200),
+                                                 height: 3.h,
+                                                 width: double.infinity,
+                                                 color: selectedTab == 1
+                                                     ? Theme.of(context).colorScheme.primary
+                                                     : Colors.transparent,
+                                               ),
+                                             ],
+                                           ),
+                                         ),
+                                       ),
+                                     ],
+                                   )
+                                 ]
+                             )
                          ),
-                         Column(
-                           children: [
-                             Text('20',style: Theme.of(context).textTheme.titleMedium,),
-                             SizedBox(height: 10.h,),
-                             Text('History',style: Theme.of(context).textTheme.titleMedium,),
-                           ],
-                         )
-                       ],
-                     ),
-                   ],
-                 ),
-                 SizedBox(height: 30.h,),
-                 Text('Yara Mohammed',style: Theme.of(context).textTheme.titleMedium,),
-                 SizedBox(height: 20.h,),
-                 Row(
-                   spacing: 10.w,
-                   children: [
-                     EditProfileButton(
-                       isExist: false,
-                       height: 56.h,
-                       width: 220.w,
-                       onTap: (){},
-                       title: StringsManager.editProfile,
-                       buttonColor: Theme.of(context).colorScheme.primary,
-                       titleStyle: Theme.of(context).textTheme.labelMedium!,
-                     ),
-                     EditProfileButton(
-                       isExist: true,
-                       width: 135.w,
-                       height: 56.h,
-                       onTap: (){},
-                       title: StringsManager.exit,
-                       buttonColor: Theme.of(context).colorScheme.error,
-                       titleStyle: Theme.of(context).textTheme.titleMedium!.copyWith(
-                         fontWeight: .w400,
-                         fontFamily: 'Inter',
+                       ),
+                   Expanded(
+                     child: Container(
+                       width: double.infinity,
+                       color: Theme.of(context).colorScheme.secondary,
+                       child: Center(
+                         child: Image.asset(
+                           AssetsManager.empty,
+                           width: 180.w,
+                           height: 180.h,
+                           fit: BoxFit.contain,
+                         ),
                        ),
                      ),
-               ],
-             ),
-                 SizedBox(height: 30.h,),
-                 Row(
-                   crossAxisAlignment: .center,
-                   mainAxisAlignment: .spaceEvenly,
-                   children: [
-                     Expanded(
-                       child: GestureDetector(
-                         onTap: (){
-                           setState(() {
-                             selectedTab = 0;
-                           });
-                         },
-                         child: Column(
-                           children: [
-                             Image.asset(AssetsManager.list,height: 50.h, width: 50.w),
-                             Text(StringsManager.wishList,style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                               fontWeight: .w400,
-                               fontFamily: 'Inter',
-                             ),),
-                             SizedBox(height: 10.h),
-                             AnimatedContainer(
-                               duration: const Duration(milliseconds: 200),
-                               height: 3.h,
-                               width: double.infinity,
-                               color: selectedTab == 0
-                                   ? Theme.of(context).colorScheme.primary
-                                   : Colors.transparent,
-                             ),
-                           ],
-                         ),
-                       ),
-                     ),
-
-
-                     Expanded(
-                       child: GestureDetector(
-                         onTap: (){
-                           setState(() {
-                             selectedTab = 1;
-                           });
-                         },
-                         child: Column(
-                           children: [
-                             SvgPicture.asset(AssetsManager.folder,height: 50.h, width: 50.w),
-                             Text(StringsManager.history,style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                               fontWeight: .w400,
-                               fontFamily: 'Inter',
-                             ),
-                             ),
-                             SizedBox(height: 10.h),
-                             AnimatedContainer(
-                               duration: const Duration(milliseconds: 200),
-                               height: 3.h,
-                               width: double.infinity,
-                               color: selectedTab == 1
-                                   ? Theme.of(context).colorScheme.primary
-                                   : Colors.transparent,
-                             ),
-                           ],
-                         ),
-                       ),
-                     ),
-                   ],
-                 )
-             ]
-           )
-       ),
-       )
+                   ),
+                     ],
+                   ),
+                 );
+               },
+           ),
+        ),
+      ),
     );
   }
 }

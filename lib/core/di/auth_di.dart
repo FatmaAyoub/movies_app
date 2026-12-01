@@ -15,6 +15,10 @@ import 'package:movies_app/features/main_navigation/tabs/search_tab/domain/use_c
 import 'package:movies_app/features/main_navigation/tabs/search_tab/presentation/view_model/search_tab_cubit.dart';
 
 
+import '../../features/auth/domain/use_cases/delete_acc_use_case.dart';
+import '../../features/auth/domain/use_cases/get_current_user_use_case.dart';
+import '../../features/auth/domain/use_cases/logout_use_case.dart';
+
 void registerAuthDependencies(GetIt getIt) {
   getIt
     ..registerLazySingleton<FirebaseAuth>(
@@ -45,6 +49,25 @@ void registerAuthDependencies(GetIt getIt) {
         registerUseCase: getIt(),
         resetPasswordUseCase: getIt(),
         signInWithGoogleUseCase: getIt(),
+    // lazy singleton because  no need to store changing info between diff calls
+    // it only request the current  user from repo
+    ..registerLazySingleton<GetCurrentUserUseCase>(
+          () => GetCurrentUserUseCase(getIt()),
+    )
+    ..registerLazySingleton<DeleteAccUseCase>(
+          () => DeleteAccUseCase(getIt()),
+    )
+    ..registerLazySingleton<LogoutUseCase>(
+          () => LogoutUseCase(getIt()),
+    )
+
+    ..registerFactory<AuthCubit>(
+          () => AuthCubit(
+            loginUseCase: getIt(),
+            registerUseCase: getIt(),
+            resetPasswordUseCase: getIt(),
+            deleteAccUseCase: getIt(),
+            logoutUseCase: getIt(),
       ),
     );
   

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies_app/features/update_profile/presentation/cubit/update_profile_cubit.dart';
 import 'package:movies_app/features/update_profile/presentation/cubit/update_profile_states.dart';
 
-import '../constants/avatar_assets_manager.dart';
+import '../../../../core/resources/avatar_assets_manager.dart';
 import 'avatar_grid_item.dart';
 
 class AvatarGrid extends StatelessWidget {

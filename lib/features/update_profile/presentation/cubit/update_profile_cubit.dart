@@ -61,7 +61,7 @@ class UpdateProfileCubit extends Cubit<UpdateProfileStates>{
     }catch(e){
       emit(state.copywith(
         status: UpdateProfileStatus.failure,
-        errorMessage: e.toString(),
+        errorMessage: 'Failed to update profile. Please try again.',
       ));
     }
 

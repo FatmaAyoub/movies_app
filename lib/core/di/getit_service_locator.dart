@@ -1,8 +1,10 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dio/dio.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
-
-
+import 'package:movies_app/features/auth/domain/use_cases/get_current_user_use_case.dart';
+import 'package:movies_app/features/main_navigation/tabs/profile_tab/presentation/cubit/profile_cubit.dart';
 import 'package:movies_app/features/update_profile/data/repository/update_profile_repository_impl.dart';
 import 'package:movies_app/features/update_profile/domain/entities/profile_entity.dart';
 import 'package:movies_app/features/update_profile/domain/repository/update_profile_repository.dart';
@@ -25,7 +27,10 @@ void setupDependencies(){
   getIt.init();
 
   getIt.registerLazySingleton<UpdateProfileRepository>(
-        ()=>UpdateProfileRepositoryImpl(),
+        ()=>UpdateProfileRepositoryImpl(
+          getIt<FirebaseAuth>(),
+          getIt<FirebaseFirestore>(),
+        ),
   );
 
   getIt.registerLazySingleton<UpdateProfileUseCase>(
@@ -62,6 +67,7 @@ void setupDependencies(){
 
   registerAuthDependencies(getIt);
 
-
-
+  getIt.registerFactory<ProfileCubit>(
+          () => ProfileCubit(getIt<GetCurrentUserUseCase>())
+  );
 }
