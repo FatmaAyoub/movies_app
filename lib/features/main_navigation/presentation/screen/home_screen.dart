@@ -3,11 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:movies_app/features/main_navigation/tabs/browse_tab/presentation/screen/browse_screen.dart';
 import 'package:movies_app/features/main_navigation/tabs/profile_tab/presentation/screens/profile_screen.dart';
+import 'package:movies_app/features/main_navigation/tabs/search_tab/presentation/tab/search_tab.dart';
 import '../../../../core/resources/assets_manager.dart';
 import '../../../../core/resources/colors_manager.dart';
 import '../../tabs/home_tab/home_tab.dart';
-import '../../tabs/search_tab/search_tab.dart';
 
+//import 'package:movies_app/features/main_navigation/tabs/search_tab/presentation/view_model/search_tab_cubit.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

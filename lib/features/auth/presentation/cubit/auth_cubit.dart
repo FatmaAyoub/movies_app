@@ -5,6 +5,7 @@ import 'package:movies_app/features/auth/domain/use_cases/login_use_case.dart';
 import 'package:movies_app/features/auth/domain/use_cases/register_use_case.dart';
 import 'package:movies_app/features/auth/domain/use_cases/reset_password_use_case.dart';
 import 'package:movies_app/features/auth/presentation/cubit/auth_state.dart';
+import 'package:movies_app/features/auth/domain/sign_in_with_google_use_case.dart';
 
 
 class AuthCubit extends Cubit<AuthState> {
@@ -12,14 +13,17 @@ class AuthCubit extends Cubit<AuthState> {
     required LoginUseCase loginUseCase,
     required RegisterUseCase registerUseCase,
     required ResetPasswordUseCase resetPasswordUseCase,
+    required SignInWithGoogleUseCase signInWithGoogleUseCase,
   })  : _loginUseCase = loginUseCase,
         _registerUseCase = registerUseCase,
         _resetPasswordUseCase = resetPasswordUseCase,
+        _signInWithGoogleUseCase = signInWithGoogleUseCase,
         super(const AuthInitial());
 
   final LoginUseCase _loginUseCase;
   final RegisterUseCase _registerUseCase;
   final ResetPasswordUseCase _resetPasswordUseCase;
+  final SignInWithGoogleUseCase _signInWithGoogleUseCase;
 
   Future<void> login({required String email, required String password}) async {
     emit(const AuthLoading());

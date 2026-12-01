@@ -13,6 +13,7 @@ abstract class AuthRemoteDataSource {
     required int avatarIndex,
   });
   Future<void> resetPassword(String email);
+  Future<UserModel> signInWithGoogle();
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -64,4 +65,27 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<void> resetPassword(String email) =>
       _auth.sendPasswordResetEmail(email: email);
+
+
+@override
+Future<UserModel> signInWithGoogle() async {
+  final userCredential =
+      await _auth.signInWithProvider(GoogleAuthProvider());
+  final firebaseUser = userCredential.user!;
+
+  final docRef = _users.doc(firebaseUser.uid);
+  final doc = await docRef.get();
+  if (doc.exists) return UserModel.fromJson(doc.data()!);
+
+  final user = UserModel(
+    uid: firebaseUser.uid,
+    name: firebaseUser.displayName ?? '',
+    email: firebaseUser.email ?? '',
+    phone: firebaseUser.phoneNumber ?? '',
+    avatarIndex: 1,
+  );
+  await docRef.set(user.toJson());
+  return user;
+}
+
 }

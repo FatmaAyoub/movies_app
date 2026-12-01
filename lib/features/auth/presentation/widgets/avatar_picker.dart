@@ -7,7 +7,7 @@ import 'package:movies_app/core/resources/strings_manager.dart';
 class AvatarPicker extends StatefulWidget {
   const AvatarPicker({super.key, required this.onChanged});
 
-  /// بيرجّع index الأفاتار المختار (0 → 8)
+ 
   final ValueChanged<int> onChanged;
 
   static const List<String> avatars = [

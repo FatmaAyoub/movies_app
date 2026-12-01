@@ -28,7 +28,7 @@ class _HomeTabState extends State<HomeTab> {
   @override
   void initState() {
     super.initState();
-    // كل مرة الشاشة تتفتح بياخد النوع اللي بعده
+    
     genre = GenresConstants.genres[_counter++ % GenresConstants.genres.length];
     pageController = PageController(viewportFraction: 0.55, initialPage: 1);
   }
