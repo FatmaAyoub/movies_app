@@ -34,7 +34,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _confirmPasswordController = TextEditingController();
   final _phoneController = TextEditingController();
 
-  int _selectedAvatar = 1;
+  int _selectedAvatar = 0;
 
   @override
   void dispose() {
