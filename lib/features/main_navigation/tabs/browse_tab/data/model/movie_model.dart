@@ -99,6 +99,7 @@ class MovieModel {
 
   MovieEntity toEntity(){
     return MovieEntity(
+      id: id?.toInt() ?? 0,
         movieUrl: movieUrl ??'',
         rating: rating?.toDouble() ?? 0.0 ,
     );
