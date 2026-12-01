@@ -14,7 +14,6 @@ import 'package:movies_app/features/update_profile/presentation/screens/update_p
 import 'package:show_toast/show_toast.dart';
 import '../../../../../../../core/resources/assets_manager.dart';
 import '../../../../../../core/resources/routes.dart';
-import '../../../../../auth/data/auth_remote_data_source.dart';
 import '../../../browse_tab/presentation/widgets/movie_grid_view.dart';
 import '../cubit/watch_list_cubit.dart';
 import '../widgets/profile_button.dart';
