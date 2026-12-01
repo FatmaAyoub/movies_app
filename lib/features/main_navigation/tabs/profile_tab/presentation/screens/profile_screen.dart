@@ -85,7 +85,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 children: [
                                   SizedBox(height: 52.h,),
                                   Row(
-                                    spacing: 40.w,
+                                    spacing: 20.w,
                                     children: [
                                       CircleAvatar(
                                         radius: 50.r,
@@ -95,7 +95,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       BlocBuilder<WatchListCubit , WatchListStates>(
                                         builder: (context, state) {
                                           return  Row(
-                                            spacing: 38.w,
+                                            spacing: 30.w,
                                             children: [
                                               Column(
                                                 children: [
