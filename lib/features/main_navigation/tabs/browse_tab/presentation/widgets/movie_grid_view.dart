@@ -23,6 +23,7 @@ class MovieGridView extends StatelessWidget {
         itemBuilder: (context, index) {
           final movie= movies[index];
           return MovieGridItem(
+            movieId: movie.id,
               movieUrl: movie.movieUrl,
               rating: movie.rating,
           );
