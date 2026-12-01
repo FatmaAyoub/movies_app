@@ -69,4 +69,5 @@ abstract final class StringsManager {
   static  String get rateReviewAndLearn => 'rateReviewAndLearn'.tr();
   static  String get rateReviewAndLearnSubTitle => 'rateReviewAndLearnSubTitle'.tr();
   static  String get startWatchingNow => 'startWatchingNow'.tr();
+  static  String get resetEmailSent => 'resetEmailSent'.tr();
 }
