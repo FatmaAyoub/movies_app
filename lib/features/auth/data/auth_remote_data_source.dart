@@ -13,6 +13,10 @@ abstract class AuthRemoteDataSource {
     required int avatarIndex,
   });
   Future<void> resetPassword(String email);
+  Future<UserModel> getCurrentUser();
+  Future<void> deleteAccount();
+  Future<void> logout();
+
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -64,4 +68,40 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<void> resetPassword(String email) =>
       _auth.sendPasswordResetEmail(email: email);
-}
+
+  @override
+  Future<UserModel> getCurrentUser() async{
+    final user = _auth.currentUser;
+
+    if(user == null){
+      throw Exception('No user Logged in ');
+    }
+    final doc = await _users.doc(user.uid).get();
+
+    if(! doc.exists || doc.data()==null){
+      throw Exception('No User data Found');
+    }
+    return UserModel.fromJson(doc.data()!);
+  }
+
+
+
+
+  @override
+  Future<void> deleteAccount() async
+  {
+    final user = _auth.currentUser;
+
+    if(user == null){
+      throw Exception('No user logged in');
+    }
+
+
+    //authentication acc
+    await user.delete();
+  }
+
+  @override
+  Future<void> logout() async {
+    await _auth.signOut();
+  }}

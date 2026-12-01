@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movies_app/core/resources/assets_manager.dart';
 import 'package:movies_app/core/resources/colors_manager.dart';
 
-class EditProfileButton extends StatelessWidget {
+class ProfileButton extends StatelessWidget {
   final String title;
   final Color buttonColor;
   final TextStyle titleStyle;
@@ -11,7 +11,8 @@ class EditProfileButton extends StatelessWidget {
   final double height;
   final double width;
   final bool isExist;
-  const EditProfileButton({super.key,required this.onTap , required this.titleStyle,required this.buttonColor , required this.title ,required this.height , required this.width , required this.isExist});
+  final bool isLoading;
+  const ProfileButton({super.key,required this.onTap , required this.titleStyle,required this.buttonColor , required this.title ,required this.height , required this.width , required this.isExist , required this.isLoading});
 
   @override
   Widget build(BuildContext context) {
@@ -31,10 +32,22 @@ class EditProfileButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: .center,
           children: [
-            Text(title,style: titleStyle,),
-            SizedBox(width: 10.w,),
-            if(isExist)
-              Image.asset(AssetsManager.logout,height: 24.h, width: 24.w,fit: .contain,),
+            if(isLoading)
+              SizedBox(
+                height: 20.h,
+                width: 20.w,
+                child: const CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.white,
+                ),
+              )
+            else ...[
+              Text(title,style: titleStyle,),
+              SizedBox(width: 10.w,),
+              if(isExist)
+                Image.asset(AssetsManager.logout,height: 24.h, width: 24.w,fit: .contain,),
+
+            ]
 
           ],
         ),
