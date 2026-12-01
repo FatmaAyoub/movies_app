@@ -29,7 +29,6 @@ class _HomeTabState extends State<HomeTab> {
   @override
   void initState() {
     super.initState();
-    
     genre = GenresConstants.genres[_counter++ % GenresConstants.genres.length];
     pageController = PageController(viewportFraction: 0.55, initialPage: 1);
   }
@@ -39,7 +38,6 @@ class _HomeTabState extends State<HomeTab> {
     pageController.dispose();
     super.dispose();
   }
-
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -47,21 +45,19 @@ class _HomeTabState extends State<HomeTab> {
       child: BlocBuilder<HomeCubit, HomeTabState>(
         builder: (context, state) {
           switch (state) {
-            case Loading():
-              {
+            case Loading():{
                 return const Center(child: CircularProgressIndicator());
+            }
+            case Success():{
+              final movies = state.availableMovies;
+              if (movies.isEmpty) {
+                return Center(
+                  child: Text(
+                    'No movies found',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                );
               }
-            case Success():
-              {
-                final movies = state.availableMovies;
-                if (movies.isEmpty) {
-                  return Center(
-                    child: Text(
-                      'No movies found',
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
-                  );
-                }
                 return Stack(
                   children: [
                     Positioned.fill(
@@ -95,8 +91,7 @@ class _HomeTabState extends State<HomeTab> {
                         padding: EdgeInsets.only(bottom: 100.h),
                         child: Column(
                           children: [
-                            Image.asset(AssetsManager.avalibleNow,
-                                height: 80.h),
+                            Image.asset(AssetsManager.avalibleNow, height: 80.h),
                             SizedBox(height: 12.h),
                             SizedBox(
                               height: 300.h,
@@ -140,36 +135,25 @@ class _HomeTabState extends State<HomeTab> {
                                 MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    state.genre[0].toUpperCase() +
-                                        state.genre.substring(1),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleMedium,
+                                    state.genre[0].toUpperCase() + state.genre.substring(1),
+                                    style: Theme.of(context).textTheme.titleMedium,
                                   ),
                                   InkWell(
-                                    onTap: () =>
-                                        widget.onSeeMore(state.genre),
+                                    onTap: () => widget.onSeeMore(state.genre),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Text(
                                           StringsManager.seeMore,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleSmall!
-                                              .copyWith(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .primary,
+                                          style: Theme.of(context).textTheme.titleSmall!.copyWith(
+                                            color: Theme.of(context).colorScheme.primary,
                                           ),
                                         ),
                                         SizedBox(width: 4.w),
                                         Icon(
                                           Icons.arrow_forward,
                                           size: 16.r,
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .primary,
+                                          color: Theme.of(context).colorScheme.primary,
                                         ),
                                       ],
                                     ),
@@ -212,30 +196,29 @@ class _HomeTabState extends State<HomeTab> {
                   ],
                 );
               }
-            case Error():
-              {
-                return Center(
-                  child: Padding(
-                    padding: REdgeInsets.all(16.w),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          state.message,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.titleSmall,
-                        ),
-                        SizedBox(height: 16.h),
-                        ElevatedButton(
-                          onPressed: () =>
-                              context.read<HomeCubit>().loadMovies(),
-                          child: const Text('Retry'),
-                        ),
-                      ],
-                    ),
+            case Error():{
+              return Center(
+                child: Padding(
+                  padding: REdgeInsets.all(16.w),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        state.message,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      SizedBox(height: 16.h),
+                      ElevatedButton(
+                        onPressed: () =>
+                            context.read<HomeCubit>().loadMovies(),
+                        child: const Text('Retry'),
+                      ),
+                    ],
                   ),
-                );
-              }
+                ),
+              );
+            }
           }
         },
       ),
