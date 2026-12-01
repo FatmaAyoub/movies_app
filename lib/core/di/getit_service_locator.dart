@@ -4,12 +4,16 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
 import 'package:movies_app/features/auth/domain/use_cases/get_current_user_use_case.dart';
+import 'package:movies_app/features/main_navigation/tabs/profile_tab/presentation/cubit/get_movies_list_count_use_case.dart';
 import 'package:movies_app/features/main_navigation/tabs/profile_tab/presentation/cubit/profile_cubit.dart';
 import 'package:movies_app/features/update_profile/data/repository/update_profile_repository_impl.dart';
 import 'package:movies_app/features/update_profile/domain/entities/profile_entity.dart';
 import 'package:movies_app/features/update_profile/domain/repository/update_profile_repository.dart';
 import 'package:movies_app/features/update_profile/domain/use_cases/update_profile_use_case.dart';
 import 'package:movies_app/features/update_profile/presentation/cubit/update_profile_cubit.dart';
+import '../../features/main_navigation/tabs/profile_tab/domain/use_case/get_history_movies_use_case.dart';
+import '../../features/main_navigation/tabs/profile_tab/domain/use_case/get_watchlist_movies_use_case.dart';
+import '../../features/main_navigation/tabs/profile_tab/presentation/cubit/watch_list_cubit.dart';
 import '../../features/movie_details/data/data_sources/movie_details_data_source.dart';
 import '../../features/movie_details/data/data_sources/user_movies_data_source.dart';
 import '../../features/movie_details/data/repo_impl/movie_details_repo_impl.dart';
@@ -123,6 +127,32 @@ void setupDependencies(){
 
   getIt.registerLazySingleton<ToggleWatchlistUseCase>(
         () => ToggleWatchlistUseCase(getIt<UserMoviesRepo>()),
+  );
+
+  getIt.registerLazySingleton<GetWatchlistMoviesUseCase>(
+        () => GetWatchlistMoviesUseCase(
+          getIt<UserMoviesRepo>(),
+          getIt<MovieDetailsRepo>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<GetHistoryMoviesUseCase>(
+        () => GetHistoryMoviesUseCase(
+      getIt<UserMoviesRepo>(),
+      getIt<MovieDetailsRepo>(),
+    ),
+  );
+  getIt.registerLazySingleton<GetMoviesListCountUseCase>(
+        () => GetMoviesListCountUseCase(
+      getIt<UserMoviesRepo>(),
+    ),
+  );
+  getIt.registerFactory<WatchListCubit>(
+        () => WatchListCubit(
+          getIt<GetWatchlistMoviesUseCase>(),
+          getIt<GetHistoryMoviesUseCase>(),
+          getIt<GetMoviesListCountUseCase>(),
+    ),
   );
 
   registerAuthDependencies(getIt);
