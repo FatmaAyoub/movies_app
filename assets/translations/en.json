@@ -66,5 +66,6 @@
 "errorRequired": "This field is required",
 "errorPasswordInvalid": "Password must be at least 8 characters with a letter and a number",
 "errorPasswordsNotMatch": "Passwords do not match",
-"errorInvalidPhone": "Enter a valid phone number"
+"errorInvalidPhone": "Enter a valid phone number",
+"resetEmailSent": "Password reset email sent, check your inbox"
 }
