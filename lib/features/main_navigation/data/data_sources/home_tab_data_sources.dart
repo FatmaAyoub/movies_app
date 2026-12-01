@@ -11,6 +11,8 @@ class HomeTabDataSources {
     String? genre,
     int limit = 10,
     String? sortBy,
+    String? query,  
+  int page = 1,
   }) async {
     try {
       final response = await dio.get(
@@ -19,6 +21,7 @@ class HomeTabDataSources {
           'limit': limit,
           if (genre != null) 'genre': genre,
           if (sortBy != null) 'sort_by': sortBy,
+          if (query != null) 'query_term': query, 
         },
       );
 
@@ -28,4 +31,9 @@ class HomeTabDataSources {
       throw Exception('Something went wrong, check your internet and try again');
     }
   }
+
+
+
+
 }
+

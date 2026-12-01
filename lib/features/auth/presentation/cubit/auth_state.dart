@@ -30,10 +30,22 @@ class AuthPasswordResetSent extends AuthState {
   const AuthPasswordResetSent();
 }
 
+class AuthAccDeleted extends AuthState {
+  const AuthAccDeleted();
+}
+
+class AuthLoggedOut extends AuthState {
+  const AuthLoggedOut();
+}
+
 class AuthFailure extends AuthState {
   const AuthFailure(this.messageKey);
   final String messageKey;
 
   @override
   List<Object?> get props => [messageKey];
+}
+
+class AuthGoogleLoading extends AuthState {
+  const AuthGoogleLoading();
 }

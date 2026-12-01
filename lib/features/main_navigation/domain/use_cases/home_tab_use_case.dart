@@ -9,7 +9,15 @@ class HomeTabUseCase {
     String? genre,
     int limit = 10,
     String? sortBy,
+    String? query,
+    int page = 1,
   }) {
-    return homeRepo.getMovies(genre: genre, limit: limit, sortBy: sortBy);
+    return homeRepo.getMovies(
+      genre: genre,
+      limit: limit,
+      sortBy: sortBy,
+      query: query,
+      page: page,
+    );
   }
 }

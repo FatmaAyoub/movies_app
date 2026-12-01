@@ -39,7 +39,9 @@ class AuthRepositoryImpl implements AuthRepository {
         await _remote.resetPassword(email);
         return unit;
       });
-
+  @override
+Future<Either<Failure, UserEntity>> signInWithGoogle() =>
+    _guard(() => _remote.signInWithGoogle());
  
   Future<Either<Failure, T>> _guard<T>(Future<T> Function() action) async {
     try {
@@ -71,6 +73,24 @@ class AuthRepositoryImpl implements AuthRepository {
         return 'errorUserDisabled';
       default:
         return 'errorUnknown';
+
     }
   }
+
+  // _guard() 3ashan yecatch any error , and returns failure or user entity
+  @override
+  Future<Either<Failure, UserEntity>> getCurrentUser() => _guard(() => _remote.getCurrentUser(),);
+
+  @override
+  Future<Either<Failure,bool>> deleteAccount()
+  => _guard(() async{
+    await _remote.deleteAccount();
+    return true;
+  },);
+
+  @override
+  Future<Either<Failure, bool>> logout() => _guard(() async{
+    await _remote.logout();
+    return true;
+  },);
 }

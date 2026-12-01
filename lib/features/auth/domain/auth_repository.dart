@@ -18,4 +18,11 @@ abstract class AuthRepository {
   });
 
   Future<Either<Failure, Unit>> resetPassword(String email);
+    Future<Either<Failure, UserEntity>> signInWithGoogle();
+
+  Future <Either<Failure,UserEntity>> getCurrentUser();
+
+  Future<Either<Failure, bool>> deleteAccount();
+
+  Future<Either<Failure, bool>> logout();
 }

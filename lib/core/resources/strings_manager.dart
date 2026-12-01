@@ -16,7 +16,7 @@ abstract final class StringsManager {
   static  String get errorPasswordInvalid => 'errorPasswordInvalid'.tr();
   static  String get errorPasswordsNotMatch => 'errorPasswordsNotMatch'.tr();
   static  String get errorInvalidPhone => 'errorInvalidPhone'.tr();
-  
+  static const String retry = 'retry';
   static  String get login => 'login'.tr();
   static  String get loginWithGoogle => 'loginWithGoogle'.tr();
   static  String get exploreNow => 'exploreNow'.tr();

@@ -5,7 +5,7 @@ import 'package:movies_app/features/update_profile/presentation/cubit/update_pro
 import 'package:movies_app/features/update_profile/presentation/cubit/update_profile_states.dart';
 import 'package:movies_app/features/update_profile/presentation/widgets/avatar_bottom_sheet.dart';
 
-import '../constants/avatar_assets_manager.dart';
+import '../../../../core/resources/avatar_assets_manager.dart';
 
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({super.key});

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movies_app/features/main_navigation/tabs/browse_tab/domain/entities/movie_entity.dart';
+
+
 import 'package:movies_app/features/main_navigation/tabs/browse_tab/presentation/widgets/movie_grid_item.dart';
 
 class MovieGridView extends StatelessWidget {

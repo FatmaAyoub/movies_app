@@ -13,6 +13,11 @@ abstract class AuthRemoteDataSource {
     required int avatarIndex,
   });
   Future<void> resetPassword(String email);
+  Future<UserModel> signInWithGoogle();
+  Future<UserModel> getCurrentUser();
+  Future<void> deleteAccount();
+  Future<void> logout();
+
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -64,4 +69,63 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<void> resetPassword(String email) =>
       _auth.sendPasswordResetEmail(email: email);
+
+
+@override
+Future<UserModel> signInWithGoogle() async {
+  final userCredential =
+      await _auth.signInWithProvider(GoogleAuthProvider());
+  final firebaseUser = userCredential.user!;
+
+  final docRef = _users.doc(firebaseUser.uid);
+  final doc = await docRef.get();
+  if (doc.exists) return UserModel.fromJson(doc.data()!);
+
+  final user = UserModel(
+    uid: firebaseUser.uid,
+    name: firebaseUser.displayName ?? '',
+    email: firebaseUser.email ?? '',
+    phone: firebaseUser.phoneNumber ?? '',
+    avatarIndex: 1,
+  );
+  await docRef.set(user.toJson());
+  return user;
 }
+
+}
+  @override
+  Future<UserModel> getCurrentUser() async{
+    final user = _auth.currentUser;
+
+    if(user == null){
+      throw Exception('No user Logged in ');
+    }
+    final doc = await _users.doc(user.uid).get();
+
+    if(! doc.exists || doc.data()==null){
+      throw Exception('No User data Found');
+    }
+    return UserModel.fromJson(doc.data()!);
+  }
+
+
+
+
+  @override
+  Future<void> deleteAccount() async
+  {
+    final user = _auth.currentUser;
+
+    if(user == null){
+      throw Exception('No user logged in');
+    }
+
+
+    //authentication acc
+    await user.delete();
+  }
+
+  @override
+  Future<void> logout() async {
+    await _auth.signOut();
+  }}

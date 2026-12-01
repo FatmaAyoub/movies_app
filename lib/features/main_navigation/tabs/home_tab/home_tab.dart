@@ -29,6 +29,7 @@ class _HomeTabState extends State<HomeTab> {
   @override
   void initState() {
     super.initState();
+    
     genre = GenresConstants.genres[_counter++ % GenresConstants.genres.length];
     pageController = PageController(viewportFraction: 0.55, initialPage: 1);
   }
