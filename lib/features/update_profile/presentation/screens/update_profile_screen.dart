@@ -130,7 +130,9 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                             SizedBox(height: 30.28.h,),
 
                             InkWell(
-                                onTap: (){},
+                                onTap: (){
+                                  Navigator.pushNamed(context, Routes.forgetPassword);
+                                },
                                 child: Text(StringsManager.resetPassword.tr(),style: Theme.of(context).textTheme.titleMedium!.copyWith(fontWeight: .w400),)),
                             SizedBox(height: 200.h),
                             BlocBuilder<AuthCubit ,AuthState>(
