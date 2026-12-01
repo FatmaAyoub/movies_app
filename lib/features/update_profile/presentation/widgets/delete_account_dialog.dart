@@ -1,7 +1,22 @@
 import 'package:flutter/material.dart';
 
-class DeleteAccountDialog extends StatelessWidget {
+class DeleteAccountDialog extends StatefulWidget {
   const DeleteAccountDialog({super.key});
+
+  @override
+  State<DeleteAccountDialog> createState() => _DeleteAccountDialogState();
+}
+
+class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
+  final TextEditingController _passwordController =
+  TextEditingController();
+
+  @override
+  void dispose() {
+    _passwordController.dispose();
+    super.dispose();
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -13,13 +28,13 @@ class DeleteAccountDialog extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () {
-            Navigator.pop(context);
+            Navigator.pop(context,false);
           },
           child: const Text('Cancel'),
         ),
         TextButton(
           onPressed: () {
-            Navigator.pop(context);
+            Navigator.pop(context,true);
           },
           child: const Text('Delete'),
         ),

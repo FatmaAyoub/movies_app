@@ -4,23 +4,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movies_app/core/resources/assets_manager.dart';
 import 'package:movies_app/core/resources/strings_manager.dart';
 
+import '../../../../core/resources/avatar_assets_manager.dart';
+
 class AvatarPicker extends StatefulWidget {
   const AvatarPicker({super.key, required this.onChanged});
 
   /// بيرجّع index الأفاتار المختار (0 → 8)
   final ValueChanged<int> onChanged;
-
-  static const List<String> avatars = [
-    AssetsManager.user_1,
-    AssetsManager.user_2,
-    AssetsManager.user_3,
-    AssetsManager.user_4,
-    AssetsManager.user_5,
-    AssetsManager.user_6,
-    AssetsManager.user_7,
-    AssetsManager.user_8,
-    AssetsManager.user_9,
-  ];
 
   @override
   State<AvatarPicker> createState() => _AvatarPickerState();
@@ -52,7 +42,7 @@ class _AvatarPickerState extends State<AvatarPicker> {
           height: 150.h,
           child: PageView.builder(
             controller: _controller,
-            itemCount: AvatarPicker.avatars.length,
+            itemCount: AvatarAssetsManager.avatars.length,
             onPageChanged: (index) {
               setState(() => _current = index);
               widget.onChanged(index);
@@ -65,7 +55,7 @@ class _AvatarPickerState extends State<AvatarPicker> {
                   duration: const Duration(milliseconds: 250),
                   curve: Curves.easeOut,
                   child: Image.asset(
-                    AvatarPicker.avatars[index],
+                    AvatarAssetsManager.avatars[index]!,
                     height: 140.h,
                     fit: BoxFit.contain,
                   ),
