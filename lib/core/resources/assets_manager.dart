@@ -8,7 +8,6 @@ static const String lr = 'assets/images/LR.png';
 static const String phone = 'assets/images/phone.svg';
 static const String email = 'assets/images/email.svg';
 static const String lock = 'assets/images/lock.svg';
-static const String star = 'assets/images/star.png';
 
 static const String google = 'assets/images/google.svg';
 static const String user_1 = 'assets/images/user_1.png';
@@ -40,4 +39,8 @@ static const String folder ='assets/images/Folder.svg';
 static const String logout='assets/images/logout.png';
 static const String browse='assets/images/explore.svg';
 static const String profile='assets/images/Profiel.svg';
+static const String watch='assets/images/watch.png';
+static const String clock='assets/images/clock.svg';
+static const String haret='assets/images/haret.svg';
+static const String star='assets/images/star.svg';
 }

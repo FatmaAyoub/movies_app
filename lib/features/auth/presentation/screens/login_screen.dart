@@ -21,6 +21,8 @@ import 'package:movies_app/features/auth/presentation/widgets/custom_text_field.
 import 'package:movies_app/features/auth/presentation/widgets/language_switcher_pill.dart';
 import 'package:movies_app/features/auth/presentation/widgets/or_divider.dart';
 
+import '../../../../core/resources/routes.dart';
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
