@@ -9,7 +9,7 @@ import '../../../../core/resources/avatar_assets_manager.dart';
 class AvatarPicker extends StatefulWidget {
   const AvatarPicker({super.key, required this.onChanged});
 
-  /// بيرجّع index الأفاتار المختار (0 → 8)
+ 
   final ValueChanged<int> onChanged;
 
   @override

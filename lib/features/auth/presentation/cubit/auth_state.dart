@@ -45,3 +45,7 @@ class AuthFailure extends AuthState {
   @override
   List<Object?> get props => [messageKey];
 }
+
+class AuthGoogleLoading extends AuthState {
+  const AuthGoogleLoading();
+}

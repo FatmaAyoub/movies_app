@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
+import 'package:movies_app/features/main_navigation/tabs/browse_tab/domain/entities/movie_entity.dart';
 
-import '../../domain/entities/movie_entity.dart';
+
+
 
 enum BrowseStatus {initial , loading , success , failure}
 

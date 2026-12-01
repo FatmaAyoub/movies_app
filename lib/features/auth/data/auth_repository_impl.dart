@@ -39,7 +39,9 @@ class AuthRepositoryImpl implements AuthRepository {
         await _remote.resetPassword(email);
         return unit;
       });
-
+  @override
+Future<Either<Failure, UserEntity>> signInWithGoogle() =>
+    _guard(() => _remote.signInWithGoogle());
  
   Future<Either<Failure, T>> _guard<T>(Future<T> Function() action) async {
     try {
