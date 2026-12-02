@@ -69,5 +69,9 @@ abstract final class StringsManager {
   static  String get rateReviewAndLearn => 'rateReviewAndLearn'.tr();
   static  String get rateReviewAndLearnSubTitle => 'rateReviewAndLearnSubTitle'.tr();
   static  String get startWatchingNow => 'startWatchingNow'.tr();
+<<<<<<< Updated upstream
   static  String get resetEmailSent => 'resetEmailSent'.tr();
+=======
+    static  String get resetEmailSent => 'resetEmailSent'.tr();
+>>>>>>> Stashed changes
 }
