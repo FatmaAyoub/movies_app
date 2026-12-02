@@ -53,18 +53,36 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     return user;
   }
 
-  @override
-  Future<UserModel> login({
-    required String email,
-    required String password,
-  }) async {
-    final credential = await _auth.signInWithEmailAndPassword(
-      email: email,
-      password: password,
-    );
-    final doc = await _users.doc(credential.user!.uid).get();
+
+
+@override
+Future<UserModel> login({
+  required String email,
+  required String password,
+}) async {
+  final credential = await _auth.signInWithEmailAndPassword(
+    email: email,
+    password: password,
+  );
+  final firebaseUser = credential.user!;
+  final docRef = _users.doc(firebaseUser.uid);
+  final doc = await docRef.get();
+
+  if (doc.exists && doc.data() != null) {
     return UserModel.fromJson(doc.data()!);
   }
+
+  final fallbackUser = UserModel(
+    uid: firebaseUser.uid,
+    name: firebaseUser.displayName ?? '',
+    email: firebaseUser.email ?? email,
+    phone: firebaseUser.phoneNumber ?? '',
+    avatarIndex: 0,
+  );
+  await docRef.set(fallbackUser.toJson());
+  return fallbackUser;
+}
+
 
   @override
   Future<void> resetPassword(String email) =>
