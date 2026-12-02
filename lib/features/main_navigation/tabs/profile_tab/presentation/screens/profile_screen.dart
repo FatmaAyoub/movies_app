@@ -14,7 +14,6 @@ import 'package:movies_app/features/update_profile/presentation/screens/update_p
 import 'package:show_toast/show_toast.dart';
 import '../../../../../../../core/resources/assets_manager.dart';
 import '../../../../../../core/resources/routes.dart';
-import '../../../../../auth/data/auth_remote_data_source.dart';
 import '../../../browse_tab/presentation/widgets/movie_grid_view.dart';
 import '../cubit/watch_list_cubit.dart';
 import '../widgets/profile_button.dart';
@@ -86,7 +85,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 children: [
                                   SizedBox(height: 52.h,),
                                   Row(
-                                    spacing: 40.w,
+                                    spacing: 20.w,
                                     children: [
                                       CircleAvatar(
                                         radius: 50.r,
@@ -96,7 +95,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       BlocBuilder<WatchListCubit , WatchListStates>(
                                         builder: (context, state) {
                                           return  Row(
-                                            spacing: 38.w,
+                                            spacing: 30.w,
                                             children: [
                                               Column(
                                                 children: [

@@ -9,7 +9,6 @@ import '../../../../core/resources/colors_manager.dart';
 import '../../tabs/home_tab/home_tab.dart';
 
 //import 'package:movies_app/features/main_navigation/tabs/search_tab/presentation/view_model/search_tab_cubit.dart';
-
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -20,7 +19,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int selectedIndex = 0;
   String? browseGenre;
-
   @override
   Widget build(BuildContext context) {
     final tabs = [

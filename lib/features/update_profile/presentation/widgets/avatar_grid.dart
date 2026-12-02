@@ -24,7 +24,7 @@ class AvatarGrid extends StatelessWidget {
               childAspectRatio: 1,
             ),
             itemBuilder: (context, index) {
-              final avatarId = index +1 ;
+              final avatarId = index  ;
               final avatar = AvatarAssetsManager.avatars[avatarId]!;
               return AvatarGridItem(
                 imagePath: avatar,

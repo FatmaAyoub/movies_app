@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:movies_app/core/resources/colors_manager.dart';
 import 'package:movies_app/features/update_profile/presentation/widgets/avatar_grid.dart';
 
 class AvatarBottomSheet extends StatelessWidget {

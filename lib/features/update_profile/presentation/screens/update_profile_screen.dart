@@ -2,9 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:movies_app/core/di/getit_service_locator.dart';
-import 'package:movies_app/core/resources/colors_manager.dart';
 import 'package:movies_app/core/resources/routes.dart';
 import 'package:movies_app/core/resources/strings_manager.dart';
 import 'package:movies_app/features/update_profile/domain/entities/profile_entity.dart';
@@ -132,7 +130,9 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                             SizedBox(height: 30.28.h,),
 
                             InkWell(
-                                onTap: (){},
+                                onTap: (){
+                                  Navigator.pushNamed(context, Routes.forgetPassword);
+                                },
                                 child: Text(StringsManager.resetPassword.tr(),style: Theme.of(context).textTheme.titleMedium!.copyWith(fontWeight: .w400),)),
                             SizedBox(height: 200.h),
                             BlocBuilder<AuthCubit ,AuthState>(
