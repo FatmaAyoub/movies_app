@@ -13,6 +13,13 @@
   "alreadyHaveAccountLogin": "لديك حساب بالفعل؟ تسجيل الدخول",
   "verifyEmail": "تأكيد البريد الإلكتروني",
   "resetPassword": "إعادة تعيين كلمة المرور",
+  "dontHaveAccount": "ليس لديك حساب؟",
+  "or": "أو",
+  
+  "register": "تسجيل",
+ "alreadyHaveAccount": "لديك حساب بالفعل؟",
+  "emailCantEmpty": "البريد الإلكتروني مينفعش يكون فاضي",
+  "invalidEmail": "البريد الإلكتروني غير صحيح",
 
   "next": "التالي",
   "back": "رجوع",
@@ -46,5 +53,23 @@
   "createWatchListsSubTitle": "أضف الأفلام إلى قائمة المشاهدة الخاصة بك لتتبع ما تريد مشاهدته لاحقًا. استمتع بالأفلام بمختلف الجودات والتصنيفات.",
   "rateReviewAndLearn": "قيّم وشارك رأيك واكتشف المزيد",
   "rateReviewAndLearnSubTitle": "شاركنا رأيك في الأفلام التي شاهدتها. تعرّف على تفاصيل الأفلام وساعد الآخرين في اكتشاف أفلام رائعة من خلال تقييماتك ومراجعاتك.",
-  "startWatchingNow": "ابدأ المشاهدة الآن"
+  "startWatchingNow": "ابدأ المشاهدة الآن",
+  "errorInvalidEmail": "البريد الإلكتروني غير صالح",
+"errorInvalidCredential": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+"errorEmailInUse": "هذا البريد الإلكتروني مسجل بالفعل",
+"errorWeakPassword": "كلمة المرور ضعيفة جدًا",
+"errorNetwork": "لا يوجد اتصال بالإنترنت",
+"errorTooManyRequests": "محاولات كثيرة، حاول لاحقًا",
+"errorUserDisabled": "تم تعطيل هذا الحساب",
+"errorUnknown": "حدث خطأ ما، حاول مرة أخرى",
+"errorRequired": "هذا الحقل مطلوب",
+"errorPasswordInvalid": "كلمة المرور لازم تكون 8 أحرف على الأقل وتحتوي على حرف ورقم",
+"errorPasswordsNotMatch": "كلمتا المرور غير متطابقتين",
+"errorInvalidPhone": "أدخل رقم هاتف صحيح",
+  "resetEmailSent": "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك",
+"dontHaveAccount": "ليس لديك حساب؟",
+"or": "أو",
+  
+"register": "تسجيل",
+"alreadyHaveAccount": "لديك حساب بالفعل؟"
 }
