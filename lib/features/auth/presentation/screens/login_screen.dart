@@ -1,4 +1,3 @@
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,7 +16,6 @@ import 'package:movies_app/features/auth/presentation/widgets/auth_redirect_row.
 import 'package:movies_app/features/auth/presentation/widgets/custom_text_field.dart';
 import 'package:movies_app/features/auth/presentation/widgets/language_switcher_pill.dart';
 import 'package:movies_app/features/auth/presentation/widgets/or_divider.dart';
-
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -42,9 +40,9 @@ class _LoginScreenState extends State<LoginScreen> {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
     context.read<AuthCubit>().login(
-          email: _emailController.text.trim(),
-          password: _passwordController.text,
-        );
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+    );
   }
 
   @override
@@ -99,8 +97,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
-
-
                     SizedBox(height: 16.h),
                     BlocBuilder<AuthCubit, AuthState>(
                       builder: (context, state) => CustomButton(
@@ -118,37 +114,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     SizedBox(height: 8.h),
                     const OrDivider(),
-
-
-
-                    // SizedBox(height: 24.h),
-                    // ElevatedButton.icon(
-                    //   onPressed: () {}, 
-                    //   icon: SvgPicture.asset(AssetsManager.google, width: 24.r),
-                    //   label: Text(StringsManager.loginWithGoogle.tr()),
-                    // ),
-
-
-
-                   SizedBox(height: 24.h),
-                    BlocBuilder<AuthCubit, AuthState>(
-                      builder: (context, state) => ElevatedButton.icon(
-                        onPressed: state is AuthLoading
-                            ? null
-                            : () {
-                                FocusScope.of(context).unfocus();
-                                context.read<AuthCubit>().signInWithGoogle();
-                              },
-                        icon: SvgPicture.asset(
-                          AssetsManager.google,
-                          width: 24.r,
-                        ),
-                        label: Text(StringsManager.loginWithGoogle.tr()),
-                      ),
+                    SizedBox(height: 24.h),
+                    ElevatedButton.icon(
+                      onPressed: () {},
+                      icon: SvgPicture.asset(AssetsManager.google, width: 24.r),
+                      label: Text(StringsManager.loginWithGoogle.tr()),
                     ),
-
-
-
                     SizedBox(height: 24.h),
                     const LanguageSwitch(),
                   ],
