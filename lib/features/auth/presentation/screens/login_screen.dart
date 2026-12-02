@@ -99,6 +99,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
+
+
                     SizedBox(height: 16.h),
                     BlocBuilder<AuthCubit, AuthState>(
                       builder: (context, state) => CustomButton(
@@ -116,12 +118,37 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     SizedBox(height: 8.h),
                     const OrDivider(),
-                    SizedBox(height: 24.h),
-                    ElevatedButton.icon(
-                      onPressed: () {}, 
-                      icon: SvgPicture.asset(AssetsManager.google, width: 24.r),
-                      label: Text(StringsManager.loginWithGoogle.tr()),
+
+
+
+                    // SizedBox(height: 24.h),
+                    // ElevatedButton.icon(
+                    //   onPressed: () {}, 
+                    //   icon: SvgPicture.asset(AssetsManager.google, width: 24.r),
+                    //   label: Text(StringsManager.loginWithGoogle.tr()),
+                    // ),
+
+
+
+                   SizedBox(height: 24.h),
+                    BlocBuilder<AuthCubit, AuthState>(
+                      builder: (context, state) => ElevatedButton.icon(
+                        onPressed: state is AuthLoading
+                            ? null
+                            : () {
+                                FocusScope.of(context).unfocus();
+                                context.read<AuthCubit>().signInWithGoogle();
+                              },
+                        icon: SvgPicture.asset(
+                          AssetsManager.google,
+                          width: 24.r,
+                        ),
+                        label: Text(StringsManager.loginWithGoogle.tr()),
+                      ),
                     ),
+
+
+
                     SizedBox(height: 24.h),
                     const LanguageSwitch(),
                   ],
