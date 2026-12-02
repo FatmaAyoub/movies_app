@@ -66,5 +66,10 @@
 "errorPasswordInvalid": "كلمة المرور لازم تكون 8 أحرف على الأقل وتحتوي على حرف ورقم",
 "errorPasswordsNotMatch": "كلمتا المرور غير متطابقتين",
 "errorInvalidPhone": "أدخل رقم هاتف صحيح",
-  "resetEmailSent": "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك"
+  "resetEmailSent": "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك",
+"dontHaveAccount": "ليس لديك حساب؟",
+"or": "أو",
+  
+"register": "تسجيل",
+"alreadyHaveAccount": "لديك حساب بالفعل؟"
 }
